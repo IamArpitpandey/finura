@@ -1,0 +1,15 @@
+# Env (agar future me use kare)
+.env
+.env.*
+
+# Hosting folders
+.vercel
+.netlify
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

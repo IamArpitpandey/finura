@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budgets — Finura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="layout-root"></div>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <span class="eyebrow">Budgets</span>
+          <h1>Category budgets</h1>
+          <p class="sub">Set a ceiling per category, see it fill as you spend.</p>
+        </div>
+        <div class="topbar-actions">
+          <input type="month" id="monthPicker" class="text-mono" style="background:var(--surface);border:1px solid var(--hairline);border-radius:999px;padding:9px 14px;color:var(--text-hi);" />
+          <button class="btn btn-gold" id="openAddBudget">+ New budget</button>
+        </div>
+      </div>
+
+      <div id="budgetGrid" class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="page-loader">Loading budgets…</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="budgetModalOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>New budget</h3>
+        <button class="icon-btn" id="closeBudgetModal">✕</button>
+      </div>
+      <form id="budgetForm">
+        <div class="field">
+          <label for="budCategory">Category</label>
+          <select id="budCategory" required>
+            <option value="Food">Food</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Bills">Bills</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Education">Education</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="budLimit">Monthly limit (₹)</label>
+            <input type="number" id="budLimit" step="1" min="1" required />
+          </div>
+          <div class="field">
+            <label for="budMonth">Month</label>
+            <input type="month" id="budMonth" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelBudgetModal">Cancel</button>
+          <button type="submit" class="btn btn-gold" id="saveBudgetBtn">Save budget</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script>window.FINURA_PAGE = "budgets";</script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/budgets.js"></script>
+</body>
+</html>

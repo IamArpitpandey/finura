@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expenses — Finura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="layout-root"></div>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <span class="eyebrow">Expenses</span>
+          <h1>Expense entries</h1>
+          <p class="sub">Where the money actually went, by category.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-gold" id="openAddExpense">+ Add expense</button>
+        </div>
+      </div>
+
+      <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="card stat-card">
+          <div class="label">Total recorded</div>
+          <div class="value coral" id="sumTotal">—</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">This month</div>
+          <div class="value coral" id="sumMonth">—</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">Entries</div>
+          <div class="value gold" id="sumCount">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">
+          <h3>All expenses</h3>
+          <span class="meta" id="listMeta"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead>
+              <tr><th>Date</th><th>Description</th><th>Category</th><th style="text-align:right">Amount</th><th></th></tr>
+            </thead>
+            <tbody id="expenseBody">
+              <tr><td colspan="5" class="page-loader">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit modal -->
+  <div class="modal-overlay" id="expenseModalOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="expenseModalTitle">Add expense</h3>
+        <button class="icon-btn" id="closeExpenseModal">✕</button>
+      </div>
+      <form id="expenseForm">
+        <input type="hidden" id="expenseId" />
+        <div class="field">
+          <label for="expAmount">Amount (₹)</label>
+          <input type="number" id="expAmount" step="0.01" min="0.01" required />
+        </div>
+        <div class="field">
+          <label for="expDescription">Description</label>
+          <input type="text" id="expDescription" placeholder="e.g. Grocery run" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="expCategory">Category</label>
+            <select id="expCategory" required>
+              <option value="Food">Food</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Transportation">Transportation</option>
+              <option value="Bills">Bills</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Education">Education</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="expDate">Date</label>
+            <input type="date" id="expDate" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelExpenseModal">Cancel</button>
+          <button type="submit" class="btn btn-gold" id="saveExpenseBtn">Save expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script>window.FINURA_PAGE = "expenses";</script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/expenses.js"></script>
+</body>
+</html>

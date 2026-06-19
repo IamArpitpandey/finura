@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Finura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="layout-root"></div>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <span class="eyebrow">Admin</span>
+          <h1>Platform overview</h1>
+          <p class="sub">Everyone's ledger, in one place.</p>
+        </div>
+      </div>
+
+      <div class="stat-grid" id="adminStats" style="grid-template-columns:repeat(4,1fr);">
+        <div class="card stat-card">
+          <div class="label">Total Users</div>
+          <div class="value gold" id="admTotalUsers">—</div>
+          <div class="delta">Registered accounts</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">Income Recorded</div>
+          <div class="value mint" id="admTotalIncome">—</div>
+          <div class="delta" id="admIncomeEntries">—</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">Expenses Recorded</div>
+          <div class="value coral" id="admTotalExpense">—</div>
+          <div class="delta" id="admExpenseEntries">—</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">Platform Net</div>
+          <div class="value" id="admNet">—</div>
+          <div class="delta">Across all users</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">
+          <h3>Recently joined</h3>
+          <span class="meta">Latest 5</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger" id="recentUsersTable">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr>
+            </thead>
+            <tbody id="recentUsersBody">
+              <tr><td colspan="4" class="page-loader">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">
+          <h3>Manage users</h3>
+          <span class="meta" id="userCountMeta"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger" id="usersTable">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th style="text-align:right">Actions</th></tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="5" class="page-loader">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script>window.FINURA_PAGE = "admin";</script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

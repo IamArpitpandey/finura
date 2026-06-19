@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — Finura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="layout-root"></div>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <span class="eyebrow">Analytics</span>
+          <h1>Where it's all going</h1>
+          <p class="sub">A closer look at how money moves through your ledger.</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="seg-toggle" id="scopeToggle">
+            <button class="seg-btn active" data-scope="all">All time</button>
+            <button class="seg-btn" data-scope="month">This month</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-grid" id="analyticsStats" style="grid-template-columns:repeat(3,1fr);">
+        <div class="card stat-card">
+          <div class="label">Total Income</div>
+          <div class="value mint" id="anIncome">—</div>
+          <div class="delta" id="anIncomeScope">All time</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">Total Expenses</div>
+          <div class="value coral" id="anExpense">—</div>
+          <div class="delta" id="anExpenseScope">All time</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">Net Position</div>
+          <div class="value" id="anNet">—</div>
+          <div class="delta">Income minus expenses</div>
+        </div>
+      </div>
+
+      <div class="panel-row">
+        <div class="card">
+          <div class="panel-title">
+            <h3>Expense breakdown</h3>
+            <span class="meta" id="breakdownMeta">By category</span>
+          </div>
+          <canvas id="breakdownChart" height="260"></canvas>
+          <div id="breakdownLegend" class="legend-list"></div>
+        </div>
+        <div class="card">
+          <div class="panel-title">
+            <h3>Income vs. expenses</h3>
+            <span class="meta">Last 6 months</span>
+          </div>
+          <canvas id="analyticsTrendChart" height="260"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">
+          <h3>Top categories</h3>
+          <span class="meta">Ranked by spend</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger" id="topCategoriesTable">
+            <thead>
+              <tr><th>Category</th><th>Share</th><th style="text-align:right">Amount</th></tr>
+            </thead>
+            <tbody id="topCategoriesBody">
+              <tr><td colspan="3" class="page-loader">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script>window.FINURA_PAGE = "analytics";</script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/analytics.js"></script>
+</body>
+</html>
